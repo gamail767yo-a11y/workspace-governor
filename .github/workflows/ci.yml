@@ -31,3 +31,10 @@ jobs:
         run: |
           python -m governor monitor-demo --budget-mib 16 > "$RUNNER_TEMP/governor-own-fixture.json"
           python -c "import json,os; r=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'governor-own-fixture.json'))); assert r['summary']['exit_observed'] and r['summary']['exit_code']==0 and r['summary']['final_synthetic_reserved_mib']==0; assert not r['authorized'] and not r['live_ready'] and not r['other_processes_accessed'] and not r['signals_sent']"
+      - name: Install the candidate and verify one explicit trusted local job
+        run: |
+          python -m pip install --no-deps .
+          cp examples/profile_job_example.py "$RUNNER_TEMP/governor-owned-job.py"
+          cd "$RUNNER_TEMP"
+          workspace-governor profile-job --trusted-local-job --budget-mib 1 --max-samples 20 -- "$(command -v python)" governor-owned-job.py > governor-job-profile.json
+          python -c "import json; r=json.load(open('governor-job-profile.json')); assert r['summary']['exit_observed'] and r['summary']['exit_code']==0 and r['summary']['rss_measurements']>0 and r['summary']['over_threshold_observations']>0; assert not r['authorization_granted'] and not r['arbitrary_pid_attach'] and not r['signals_sent_by_governor']"

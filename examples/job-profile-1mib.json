@@ -1,0 +1,97 @@
+{
+  "arbitrary_pid_attach": false,
+  "authorization_granted": false,
+  "automatic_retries": false,
+  "child_output_captured": false,
+  "command_recorded": false,
+  "descendants_measured": false,
+  "host_resources_measured": false,
+  "job_started": true,
+  "live_ready": false,
+  "mode": "explicit_local_job_profile",
+  "readings": [
+    {
+      "cpu_percent_one_core": null,
+      "elapsed_ms": 1.573,
+      "reason": "owned_proc_stat_observed",
+      "rss_bytes": 0,
+      "sequence": 1,
+      "status": "running_observed",
+      "threshold": "at_or_below"
+    },
+    {
+      "cpu_percent_one_core": 9.95,
+      "elapsed_ms": 102.076,
+      "reason": "owned_proc_stat_observed",
+      "rss_bytes": 10223616,
+      "sequence": 2,
+      "status": "running_observed",
+      "threshold": "over"
+    },
+    {
+      "cpu_percent_one_core": 0.0,
+      "elapsed_ms": 202.495,
+      "reason": "owned_proc_stat_observed",
+      "rss_bytes": 10223616,
+      "sequence": 3,
+      "status": "running_observed",
+      "threshold": "over"
+    },
+    {
+      "cpu_percent_one_core": 0.0,
+      "elapsed_ms": 302.898,
+      "reason": "owned_proc_stat_observed",
+      "rss_bytes": 10223616,
+      "sequence": 4,
+      "status": "running_observed",
+      "threshold": "over"
+    },
+    {
+      "cpu_percent_one_core": 0.0,
+      "elapsed_ms": 403.326,
+      "reason": "owned_proc_stat_observed",
+      "rss_bytes": 10223616,
+      "sequence": 5,
+      "status": "running_observed",
+      "threshold": "over"
+    },
+    {
+      "cpu_percent_one_core": 0.0,
+      "elapsed_ms": 503.751,
+      "reason": "owned_proc_stat_observed",
+      "rss_bytes": 10223616,
+      "sequence": 6,
+      "status": "running_observed",
+      "threshold": "over"
+    },
+    {
+      "cpu_percent_one_core": 0.0,
+      "elapsed_ms": 604.198,
+      "reason": "owned_proc_stat_observed",
+      "rss_bytes": 10223616,
+      "sequence": 7,
+      "status": "running_observed",
+      "threshold": "over"
+    }
+  ],
+  "sampling": {
+    "interval_ms": 100,
+    "max_samples": 20,
+    "threshold_mib": 1
+  },
+  "schema": "workspace-governor.job-profile.v1",
+  "signals_sent_by_governor": false,
+  "summary": {
+    "cpu_interval_measurements": 6,
+    "elapsed_ms": 636.115,
+    "exit_code": 0,
+    "exit_observed": true,
+    "largest_sampled_rss_bytes": 10223616,
+    "observations": 7,
+    "over_threshold_observations": 6,
+    "result": "over_threshold_observed",
+    "rss_measurements": 7,
+    "sampling_window_exhausted": false,
+    "unknown_observations": 0
+  }
+}

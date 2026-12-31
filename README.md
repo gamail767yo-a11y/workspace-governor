@@ -1,12 +1,40 @@
 # Workspace Governor
 
-**Measure before you resume. Keep resource observations, reservations, and authority separate.**
+**See whether your local command exceeds a memory threshold, without attaching to unrelated processes.**
 
-[![MIT license · Python 3.12+ · v0.2 local preview](assets/release-badges.svg)](LICENSE)
+[![MIT license · Python 3.12+ · v0.3 candidate](assets/release-badges.svg)](LICENSE)
+
+[Profile your job](#quick-start-profile-your-local-job) · [Sample report](examples/job-profile-1mib.html) · [Safety](#limitations-and-safety) · [v0.2 walkthrough](media/workspace-governor-demo.mp4)
+
+Workspace Governor is an installable Python CLI for **direct-child resource profiling on Linux** and a separate offline experiment for planning workspace admission. Explicitly launch one trusted, non-interactive local executable, measure its sampled RSS and interval CPU, and get a standalone JSON/HTML report. No process enumeration, arbitrary PID attach, auto-retry, or agent integration. No runtime third-party packages are needed. It is not a sandbox or an automatic resource cap.
+
+![Chart derived from actual local job profile with an advisory 1 MiB threshold](assets/job-profile-example.svg)
+
+*Chart derived from the exact [JSON output](examples/job-profile-1mib.json) of the [checked-in harmless Python job](examples/profile_job_example.py). This is a diagram, not a screenshot. Above-threshold observations are reported, not enforced.*
+
+## Quick start: profile your local job
+
+Clone and run with Python 3.12+ on Linux. No dependency installation or model credentials are required for this workflow:
+
+```sh
+git clone https://github.com/gamail767yo-a11y/workspace-governor.git
+cd workspace-governor
+python -m governor profile-job --trusted-local-job --budget-mib 64 --format html -- "$(command -v python)" examples/profile_job_example.py > job-profile.html
+```
+
+Open `job-profile.html` locally. Try `--budget-mib 1` for an observed threshold breach, or remove `--format html` for machine-readable JSON.
+
+Replace the executable and arguments after `--` with a trusted job **you** intend to run. The executable must be an absolute path. The selected job has ordinary OS permissions; never run unknown or untrusted code. The child gets a minimal environment, not your provider tokens, and its stdout/stderr go to the observer's stderr. Report stdout contains no program command line or child output. Sampling is bounded; if it ends early, the CLI waits for direct exit and explicitly marks the rest unobserved, without killing or restarting the job. See [job profile contract](docs/JOB-PROFILE.md).
+
+**Optional console installation from this checkout** (not a PyPI publication): in an isolated venv, `python -m pip install .`. Then `workspace-governor --help` exposes the same commands. Build tooling is required for installation, but runtime dependencies remain standard-library only. The candidate wheel was built and installed offline during verification.
+
+## Why a narrow direct-child tool?
+
+Users of multi-agent workspaces have reported [memory saturation](https://github.com/stablyai/orca/issues/29899), [an OOM/recovery-retry loop](https://github.com/stablyai/orca/issues/19828), and requests for [per-process resource visibility](https://github.com/stablyai/orca/issues/5386). These reports motivate inspecting one owned workload before escalating concurrency; they aren't our reproductions or assertions about current competitors. Unlike an agent manager, this CLI deliberately does not pretend a sample proves system-wide capacity, or restart a job after an unknown outcome. [Orca](https://github.com/stablyai/orca) offers actual multi-agent orchestration; this project is a complementary scoped profiler, not a replacement or a performance comparison.
+
+## Previous fixture demo (v0.2, retained)
 
 [▶ Watch the 40-second narrated walkthrough](media/workspace-governor-demo.mp4) · [English SRT captions](media/workspace-governor-demo.srt) · [Quick start](#quick-start)
-
-A small, dependency-free reliability prototype for explicitly managed local workspaces. It combines a deterministic synthetic admission ledger with a real, read-only diagnostic of one fixed **owned child process**. It is not an agent manager and never treats a measured resource value, a synthetic reservation, or an advisory recommendation as permission to execute an action.
 
 ![Actual low-budget owned-fixture timeline in Chrome: measured RSS, synthetic reservation, CPU samples, natural exit and accounting settlement](assets/owned-monitor-timeline.png)
 
@@ -23,7 +51,8 @@ A burst of queued sessions can create memory pressure and unclear recovery decis
 | Per-host queue, memory/slot reservations, startup cap and fairness | Deterministic synthetic SQLite fixture |
 | Conservative pressure and resource-collision previews | Synthetic only; missing/stale/foreign observations hold |
 | Selected-context continuity and replay checks | Explicit synthetic scopes; no provider history access |
-| Owned local process RSS, CPU, start identity and exit | Actual Linux read of one fixed benign child; no arbitrary PID |
+| Owned local process RSS, CPU, start identity and exit | Actual Linux read of one explicitly selected direct child or fixed benign fixture; no arbitrary PID |
+| Independent local job profile | Actual fixed-interval sampled RSS/CPU and direct exit; threshold is advisory |
 | JSON/HTML timeline and freshness-aware budget comparison | Actual sampled values beside separate synthetic accounting |
 
 ## Quick start
@@ -88,16 +117,16 @@ flowchart LR
 
 ## What is tested
 
-The v0.2 preview includes **145 local tests** covering the preserved synthetic core, telemetry, pressure, continuity, resource policies and dashboard, plus owned-child resource observations. The original 78-resume fixture has 83 total requests across two synthetic hosts. The new diagnostic tests identity changes, incomplete RSS records, CPU regression across unavailable samples, bounded reads, stale/rollback inputs, natural exit and separate synthetic settlement.
+The preserved v0.2 preview had **145 local tests** covering the preserved synthetic core, telemetry, pressure, continuity, resource policies and dashboard, plus owned-child resource observations. The original 78-resume fixture has 83 total requests across two synthetic hosts. The new diagnostic tests identity changes, incomplete RSS records, CPU regression across unavailable samples, bounded reads, stale/rollback inputs, natural exit and separate synthetic settlement.
 
-See the [verification record](docs/VERIFICATION.md) for actual local results. A GitHub Actions workflow is included to repeat checks on a Linux runner; its remote status is not assumed.
+The v0.3 candidate adds nine regressions (154 passing in the local Linux run), an offline-installed wheel trial and exact own-job sample output. See [candidate evidence](docs/JOB-PROFILE-VERIFICATION.md) and the [historical v0.2 verification](docs/VERIFICATION.md). A GitHub Actions workflow is included to repeat checks on a Linux runner; its remote status is not assumed.
 
 ## Limitations and safety
 
 - This is **not** a production orchestrator, host-wide collector, live scheduler, agent launcher, protected process supervisor, or arbitrary process monitor.
-- Only the fixed owned benign local child is actually observed. Linux procfs data is supported; other platforms return typed unknown resource fields where unavailable. General platform compatibility is not claimed.
+- `profile-job` is Linux-only and observes one expressly launched trusted direct child, not descendants, existing processes or the host. The old `monitor-demo` retains its fixed fixture behavior; other platforms may return typed unknown. The profiler grants no OS-level isolation or capacity.
 - RSS is sampled process memory, not peak, unique physical memory, host-wide headroom or unified memory accounting. CPU intervals measure one-core utilization and are quantized by OS ticks.
-- All reservation, pressure and continuity logic remains synthetic. A local fixture exit does not prove actual provider cessation or release real capacity.
+- All reservation, pressure and continuity logic remains synthetic. The new job profiler has no connection to the reservation ledger. A direct exit says nothing about descendant/provider cessation or real capacity.
 - Measurements, browser QA and fixture tests are not evidence of real-agent restart speed, savings, or production readiness.
 
 ## Documentation

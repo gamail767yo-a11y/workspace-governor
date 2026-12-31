@@ -1,4 +1,4 @@
-"""Offline fixtures and explicit owned-child measurement; no provider or host scan."""
+"""Offline fixtures and opt-in direct-child measurement; no provider or host scan."""
 from __future__ import annotations
 import argparse
 import json
@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from .core import Governor, GovernorError, Host, Session
 from .local_monitor import run_fixture_monitor, MonitorError, DEFAULT_BUDGET_MIB
 from .monitor_html import render_monitor_html
+from .job_profile import profile_job, render_job_html, DEFAULT_SAMPLES, DEFAULT_INTERVAL_MS
 
 
 def demo() -> dict:
@@ -37,6 +38,13 @@ def main(argv=None) -> int:
     monitor=sub.add_parser("monitor-demo",help="observe one fixed owned sleeping child; no PID or command selection")
     monitor.add_argument("--budget-mib",type=int,default=DEFAULT_BUDGET_MIB,help="synthetic reservation MiB (1–512)")
     monitor.add_argument("--format",choices=("json","html"),default="json",help="historical report format")
+    job=sub.add_parser("profile-job",help="Linux: profile one explicitly selected trusted local executable; no PID attachment")
+    job.add_argument("--trusted-local-job",action="store_true",help="confirm you choose and trust this non-interactive local job")
+    job.add_argument("--budget-mib",type=int,default=64,help="advisory RSS threshold, not a cap (MiB)")
+    job.add_argument("--interval-ms",type=int,default=DEFAULT_INTERVAL_MS,help="sample interval (50–200 ms)")
+    job.add_argument("--max-samples",type=int,default=DEFAULT_SAMPLES,help="sample limit (1–2000; window ≤ 300 s)")
+    job.add_argument("--format",choices=("json","html"),default="json")
+    job.add_argument("argv",nargs=argparse.REMAINDER,help="-- /absolute/executable optional-args; no implicit shell")
     status=sub.add_parser("status",help="read-only display of an explicitly selected fixture store")
     status.add_argument("path",type=Path)
     a=p.parse_args(argv)
@@ -45,6 +53,14 @@ def main(argv=None) -> int:
             result=run_fixture_monitor(budget_mib=a.budget_mib)
             if a.format=="html":
                 print(render_monitor_html(result));return 0
+        elif a.command=="profile-job":
+            if not a.argv or a.argv[0] != "--":
+                raise MonitorError("explicit_command_separator_required")
+            result=profile_job(a.argv[1:], budget_mib=a.budget_mib, interval_ms=a.interval_ms,
+                               max_samples=a.max_samples, trusted_local_job=a.trusted_local_job)
+            print(render_job_html(result) if a.format=="html" else json.dumps(result,sort_keys=True,indent=2))
+            code=result['summary']['exit_code']
+            return code if code>=0 else 128-code
         elif a.command=="demo":
             result=demo()
         else:
