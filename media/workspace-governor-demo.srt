@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:04,433
+Workspace Governor. Measure before you resume.
+
+2
+00:00:04,433 --> 00:00:09,800
+From the checkout, run monitor demo with a one mebibyte fixture budget.
+
+3
+00:00:09,800 --> 00:00:17,933
+The command observes only its own fixed sleeping Python child. Here, sampled memory exceeds the synthetic reservation.
+
+4
+00:00:17,933 --> 00:00:23,733
+Seven readings are over budget. The comparison is advisory; no signal is sent.
+
+5
+00:00:23,733 --> 00:00:32,767
+The child exits naturally. The synthetic reservation settles to zero. Open the HTML timeline to inspect the evidence.
+
+6
+00:00:32,767 --> 00:00:40,200
+This is an owned local fixture, not a live agent manager. Run the tests and read the contract.

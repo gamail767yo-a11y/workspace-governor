@@ -1,0 +1,348 @@
+{
+  "actual_agent_processes_observed": false,
+  "authorized": false,
+  "fixture": {
+    "alias": "fixture-97c9c43b1b",
+    "budget_mib": 16,
+    "child_launched": true,
+    "reservation_kind": "synthetic_accounting_only",
+    "sample_ttl_ms": 250,
+    "workload": "fixed_2mib_allocation_and_360ms_sleep"
+  },
+  "host_wide_resources": "unknown_not_measured",
+  "live_ready": false,
+  "mode": "owned_local_fixture_only",
+  "other_processes_accessed": false,
+  "profile": "owned-sleep-fixture-proc-stat-v1",
+  "schema": "workspace-governor.owned-monitor.v1",
+  "signals_sent": false,
+  "summary": {
+    "cpu_interval_measurements": 6,
+    "elapsed_ms": 409.834,
+    "exit_code": 0,
+    "exit_observed": true,
+    "final_synthetic_reserved_mib": 0,
+    "max_sampled_rss_mib": 7.125,
+    "median_observation_call_ms": 0.18,
+    "observations": 8,
+    "over_budget_observations": 0,
+    "rss_measurements": 7,
+    "running_observations": 7,
+    "status": "owned_resources_observed",
+    "synthetic_settled": true,
+    "unknown_observations": 0
+  },
+  "timeline": [
+    {
+      "elapsed_ms": 2.523,
+      "observation": null,
+      "phase": "synthetic_reserved",
+      "recommendation": null,
+      "sequence": 1,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 1,
+        "state": "reserved"
+      }
+    },
+    {
+      "elapsed_ms": 3.327,
+      "observation": null,
+      "phase": "owned_child_launched",
+      "recommendation": null,
+      "sequence": 2,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 53.993,
+      "observation": {
+        "cpu_interval_ms": null,
+        "cpu_percent_one_core": null,
+        "cpu_total_ms": 0.0,
+        "exit_code": null,
+        "identity_verified": true,
+        "observation_call_ms": 0.217,
+        "reason": "owned_proc_stat_observed",
+        "rss_bytes": 7471104,
+        "rss_mib": 7.125,
+        "source": "owned_linux_proc_stat",
+        "start_since_boot_ms": 17444850,
+        "status": "running_observed"
+      },
+      "phase": "owned_child_sample",
+      "recommendation": {
+        "action_performed": false,
+        "authorized": false,
+        "observed_rss_bytes": 7471104,
+        "reason": "observed_rss_within_fixture_reservation",
+        "remaining_budget_bytes": 9306112,
+        "sample_age_ms": 0.4,
+        "status": "within_budget"
+      },
+      "sequence": 3,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 104.643,
+      "observation": {
+        "cpu_interval_ms": 50.57,
+        "cpu_percent_one_core": 0.0,
+        "cpu_total_ms": 0.0,
+        "exit_code": null,
+        "identity_verified": true,
+        "observation_call_ms": 0.185,
+        "reason": "owned_proc_stat_observed",
+        "rss_bytes": 7471104,
+        "rss_mib": 7.125,
+        "source": "owned_linux_proc_stat",
+        "start_since_boot_ms": 17444850,
+        "status": "running_observed"
+      },
+      "phase": "owned_child_sample",
+      "recommendation": {
+        "action_performed": false,
+        "authorized": false,
+        "observed_rss_bytes": 7471104,
+        "reason": "observed_rss_within_fixture_reservation",
+        "remaining_budget_bytes": 9306112,
+        "sample_age_ms": 0.448,
+        "status": "within_budget"
+      },
+      "sequence": 4,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 155.268,
+      "observation": {
+        "cpu_interval_ms": 50.693,
+        "cpu_percent_one_core": 0.0,
+        "cpu_total_ms": 0.0,
+        "exit_code": null,
+        "identity_verified": true,
+        "observation_call_ms": 0.168,
+        "reason": "owned_proc_stat_observed",
+        "rss_bytes": 7471104,
+        "rss_mib": 7.125,
+        "source": "owned_linux_proc_stat",
+        "start_since_boot_ms": 17444850,
+        "status": "running_observed"
+      },
+      "phase": "owned_child_sample",
+      "recommendation": {
+        "action_performed": false,
+        "authorized": false,
+        "observed_rss_bytes": 7471104,
+        "reason": "observed_rss_within_fixture_reservation",
+        "remaining_budget_bytes": 9306112,
+        "sample_age_ms": 0.363,
+        "status": "within_budget"
+      },
+      "sequence": 5,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 206.024,
+      "observation": {
+        "cpu_interval_ms": 50.663,
+        "cpu_percent_one_core": 0.0,
+        "cpu_total_ms": 0.0,
+        "exit_code": null,
+        "identity_verified": true,
+        "observation_call_ms": 0.261,
+        "reason": "owned_proc_stat_observed",
+        "rss_bytes": 7471104,
+        "rss_mib": 7.125,
+        "source": "owned_linux_proc_stat",
+        "start_since_boot_ms": 17444850,
+        "status": "running_observed"
+      },
+      "phase": "owned_child_sample",
+      "recommendation": {
+        "action_performed": false,
+        "authorized": false,
+        "observed_rss_bytes": 7471104,
+        "reason": "observed_rss_within_fixture_reservation",
+        "remaining_budget_bytes": 9306112,
+        "sample_age_ms": 0.55,
+        "status": "within_budget"
+      },
+      "sequence": 6,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 256.667,
+      "observation": {
+        "cpu_interval_ms": 50.63,
+        "cpu_percent_one_core": 0.0,
+        "cpu_total_ms": 0.0,
+        "exit_code": null,
+        "identity_verified": true,
+        "observation_call_ms": 0.176,
+        "reason": "owned_proc_stat_observed",
+        "rss_bytes": 7471104,
+        "rss_mib": 7.125,
+        "source": "owned_linux_proc_stat",
+        "start_since_boot_ms": 17444850,
+        "status": "running_observed"
+      },
+      "phase": "owned_child_sample",
+      "recommendation": {
+        "action_performed": false,
+        "authorized": false,
+        "observed_rss_bytes": 7471104,
+        "reason": "observed_rss_within_fixture_reservation",
+        "remaining_budget_bytes": 9306112,
+        "sample_age_ms": 0.477,
+        "status": "within_budget"
+      },
+      "sequence": 7,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 307.397,
+      "observation": {
+        "cpu_interval_ms": 50.736,
+        "cpu_percent_one_core": 0.0,
+        "cpu_total_ms": 0.0,
+        "exit_code": null,
+        "identity_verified": true,
+        "observation_call_ms": 0.218,
+        "reason": "owned_proc_stat_observed",
+        "rss_bytes": 7471104,
+        "rss_mib": 7.125,
+        "source": "owned_linux_proc_stat",
+        "start_since_boot_ms": 17444850,
+        "status": "running_observed"
+      },
+      "phase": "owned_child_sample",
+      "recommendation": {
+        "action_performed": false,
+        "authorized": false,
+        "observed_rss_bytes": 7471104,
+        "reason": "observed_rss_within_fixture_reservation",
+        "remaining_budget_bytes": 9306112,
+        "sample_age_ms": 0.513,
+        "status": "within_budget"
+      },
+      "sequence": 8,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 358.19,
+      "observation": {
+        "cpu_interval_ms": 50.682,
+        "cpu_percent_one_core": 0.0,
+        "cpu_total_ms": 0.0,
+        "exit_code": null,
+        "identity_verified": true,
+        "observation_call_ms": 0.168,
+        "reason": "owned_proc_stat_observed",
+        "rss_bytes": 7471104,
+        "rss_mib": 7.125,
+        "source": "owned_linux_proc_stat",
+        "start_since_boot_ms": 17444850,
+        "status": "running_observed"
+      },
+      "phase": "owned_child_sample",
+      "recommendation": {
+        "action_performed": false,
+        "authorized": false,
+        "observed_rss_bytes": 7471104,
+        "reason": "observed_rss_within_fixture_reservation",
+        "remaining_budget_bytes": 9306112,
+        "sample_age_ms": 0.574,
+        "status": "within_budget"
+      },
+      "sequence": 9,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 408.903,
+      "observation": {
+        "cpu_interval_ms": null,
+        "cpu_percent_one_core": null,
+        "cpu_total_ms": null,
+        "exit_code": 0,
+        "identity_verified": false,
+        "observation_call_ms": 0.167,
+        "reason": "owned_child_exit_observed",
+        "rss_bytes": null,
+        "rss_mib": null,
+        "source": "direct_owned_child_exit",
+        "start_since_boot_ms": null,
+        "status": "exited_observed"
+      },
+      "phase": "owned_child_sample",
+      "recommendation": {
+        "action_performed": false,
+        "authorized": false,
+        "observed_rss_bytes": null,
+        "reason": "direct_child_exit_observed",
+        "remaining_budget_bytes": null,
+        "sample_age_ms": 0.55,
+        "status": "exited"
+      },
+      "sequence": 10,
+      "synthetic_accounting": {
+        "reserved_mib": 16,
+        "reserved_slots": 1,
+        "starting_slots": 0,
+        "state": "running"
+      }
+    },
+    {
+      "elapsed_ms": 409.335,
+      "observation": null,
+      "phase": "synthetic_settled_after_owned_exit",
+      "recommendation": null,
+      "sequence": 11,
+      "synthetic_accounting": {
+        "reserved_mib": 0,
+        "reserved_slots": 0,
+        "starting_slots": 0,
+        "state": "completed"
+      }
+    }
+  ]
+}

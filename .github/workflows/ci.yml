@@ -1,0 +1,33 @@
+name: Fixture verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all fixture and owned-child tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m unittest discover -s tests -v
+      - name: Verify the synthetic 78-resume demonstration
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m governor demo
+      - name: Observe only the fixed local fixture and verify separation
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python -m governor monitor-demo --budget-mib 16 > "$RUNNER_TEMP/governor-own-fixture.json"
+          python -c "import json,os; r=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'governor-own-fixture.json'))); assert r['summary']['exit_observed'] and r['summary']['exit_code']==0 and r['summary']['final_synthetic_reserved_mib']==0; assert not r['authorized'] and not r['live_ready'] and not r['other_processes_accessed'] and not r['signals_sent']"

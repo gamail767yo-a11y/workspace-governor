@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{HASH}}'; connect-src 'none'; frame-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Workspace Governor — Capacity desk</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to capacity</a>
+<header class="masthead">
+  <div class="brand">
+    <svg aria-hidden="true" class="brand-mark" viewBox="0 0 32 32"><path d="M3 5h26v5H3zM7 13h18v6H7zM3 22h26v5H3z"/><path class="brand-cut" d="M14 5h4v22h-4z"/></svg>
+    <div><strong>Governor</strong><span>Workspace control</span></div>
+  </div>
+  <nav aria-label="Dashboard sections"><a href="#fleet">Capacity</a><a href="#queue">Queue</a><a href="#diagnostics">Conflicts</a></nav>
+  <span class="fixture-mark"><i aria-hidden="true"></i> Offline fixture</span>
+</header>
+<main id="main">
+  <section class="headline" aria-labelledby="headline">
+    <div><p class="section-kicker">Capacity desk / Simulation</p><h1 id="headline">Admission control</h1><p class="subhead">Inspect request ownership, capacity and contention before work starts.</p></div>
+    <aside class="snapshot">
+      <p>Snapshot status</p><strong>Freshness unknown<span class="warning-dot" aria-hidden="true"></span></strong>
+      <div id="snapshot-sequence">Sequence unknown</div><small>No timestamp or live host connection. Not current machine telemetry.</small>
+    </aside>
+  </section>
+  <section class="surge" aria-labelledby="surge-title">
+    <div>
+      <p class="section-kicker">Resume surge</p>
+      <h2 id="surge-title"></h2><p id="surge-caption"></p>
+    </div>
+    <div class="surge-right" aria-live="polite">
+      <div class="surge-legend" id="surge-legend"></div>
+      <div class="surge-bar" id="surge-bar" aria-hidden="true"></div>
+      <p class="tiny" id="surge-foot"></p>
+    </div>
+  </section>
+  <section class="section fleet" id="fleet">
+    <div class="section-head"><div><h2>Host budgets</h2><p>Configured limits and recorded fixture reservations. No physical RAM or process measurements.</p></div><span class="quiet-note" id="fleet-count"></span></div>
+    <div id="host-list" class="host-list"></div>
+  </section>
+  <section class="section" id="queue">
+    <div class="section-head"><div><h2>Request queue</h2><p>Search scoped identity aliases or explore a different display order without changing scheduler state.</p></div><button type="button" id="reset-priorities" class="outline">Reset priority preview</button></div>
+    <p class="preview-note" id="preview-notice" role="status">Local display uses recorded priorities. Scheduler order not inferred.</p>
+    <div class="queue-workspace">
+      <section class="table-pane" aria-label="Managed requests">
+        <form class="controls" aria-label="Queue filters">
+          <div class="field search"><label for="query">Find identity alias</label><input id="query" type="search" placeholder="Host / workspace / session / ID" autocomplete="off"></div>
+          <div class="field"><label for="host-filter">Host</label><select id="host-filter"><option value="all">All hosts</option></select></div>
+          <div class="field"><label for="state-filter">State</label><select id="state-filter"><option value="all">All states</option><option value="pending">Pending</option><option value="allocated">Reserved / running</option><option value="blocked">Blocked</option><option value="terminal">Completed / released</option></select></div>
+        </form>
+        <div id="queue-count" aria-live="polite"></div>
+        <div class="table-header" aria-hidden="true"><span>Request / scoped owner</span><span>Demand</span><span>Priority</span><span>State</span></div>
+        <div id="request-list" class="request-list"></div>
+        <div class="pager"><button type="button" id="prev-page" class="outline" aria-controls="request-list">Previous</button><span id="page-info" aria-live="polite"></span><button type="button" id="next-page" class="outline" aria-controls="request-list">Next</button></div>
+      </section>
+      <section id="inspector" class="inspector" tabindex="-1" aria-label="Selected request details"></section>
+    </div>
+  </section>
+  <section id="diagnostics" class="section">
+    <div class="section-head"><div><h2>Resource advisories</h2><p>Pressure derived from the supplied fixture. Shared-resource risks require independent verification.</p></div><span class="quiet-note">Advisory only</span></div>
+    <div class="advisory-list" id="advisory-list"></div>
+    <p class="scope-note">IDs are opaque, stable within this view, and not credentials. No ports, databases, OS PIDs, credentials or process histories are projected. A quiet list is not proof of isolation. Worktree identity does not prove runtime isolation.</p>
+  </section>
+  <footer><span>Workspace Governor · status v1 · read-only fixture</span><span>No provider calls, remote actions or telemetry.</span></footer>
+</main>
+<noscript>The standalone preview uses local JavaScript to display the fixture. No actions are connected.</noscript>
+<script id="governor-model" type="application/json">{{MODEL}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
