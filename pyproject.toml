@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workspace-governor"
+version = "0.3.0rc1"
+description = "Local direct-child CPU and RSS profiling with explicit advisory thresholds and offline admission fixtures"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["resource-monitoring", "process-profiling", "coding-agents", "rss", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: System :: Monitoring",
+]
+
+[project.urls]
+Repository = "https://github.com/gamail767yo-a11y/workspace-governor"
+
+[project.scripts]
+workspace-governor = "governor.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["governor*"]
+
+[tool.setuptools.package-data]
+governor = ["static/*.html", "static/*.css", "static/*.js"]

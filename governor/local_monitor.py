@@ -207,21 +207,14 @@ def recommend(snapshot:Snapshot,now_ns:int,budget_mib:int,*,ttl_ms:int=SAMPLE_TT
         budget_mib,age,snapshot.rss_bytes,left)
 
 
-class _OwnedFixture:
-    """Private single child handle. No arbitrary PID/command/process input."""
-    def __init__(self):
-        executable=sys.executable
-        if type(executable) is not str or not os.path.isabs(executable):raise MonitorError('fixture_interpreter_unavailable')
+class _OwnedProcessMonitor:
+    """Internal lifetime/identity fences for a direct, explicitly owned Popen."""
+    def _init_tracking(self, sample_limit=MAX_SAMPLES+1):
         self.parent=os.getpid()
         self.page_size,self.hz=_proc_config()
         self.identity=None;self.previous=None;self.cpu_high_water=None;self.identity_fault=False;self.clock_fault=False;self.count=0
         self.clock_floor_ns=time.monotonic_ns()
-        # Do not propagate credentials or Python configuration. Windows may
-        # need its system directory; no other inherited environment values.
-        env={}
-        if sys.platform=='win32' and type(os.environ.get('SystemRoot')) is str:env['SystemRoot']=os.environ['SystemRoot']
-        self.child=subprocess.Popen((executable,'-I','-S','-c',_FIXTURE_CODE),stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,env=env,close_fds=True)
+        self.sample_limit=sample_limit
 
     def _unknown(self,begin,reason):
         self.previous=None
@@ -242,7 +235,7 @@ class _OwnedFixture:
                         'direct_owned_child_exit',self.identity,exit_code=code)
 
     def sample(self):
-        if self.count>=MAX_SAMPLES+1:raise MonitorError('sample_budget_exhausted')
+        if self.count>=self.sample_limit:raise MonitorError('sample_budget_exhausted')
         self.count+=1;begin=time.monotonic_ns()
         if self.clock_fault or begin<self.clock_floor_ns:
             self.clock_fault=True;return self._unknown(begin,'owned_clock_regression')
@@ -291,6 +284,19 @@ class _OwnedFixture:
                         self.identity,rss,stat.cpu_ticks,self.hz,percent,interval,None)
         self.previous=result;self.clock_floor_ns=end
         return result
+
+class _OwnedFixture(_OwnedProcessMonitor):
+    """Private fixed fixture; no arbitrary PID/command/process input."""
+    def __init__(self):
+        executable=sys.executable
+        if type(executable) is not str or not os.path.isabs(executable):raise MonitorError('fixture_interpreter_unavailable')
+        self._init_tracking()
+        # Do not propagate credentials or Python configuration. Windows may
+        # need its system directory; no other inherited environment values.
+        env={}
+        if sys.platform=='win32' and type(os.environ.get('SystemRoot')) is str:env['SystemRoot']=os.environ['SystemRoot']
+        self.child=subprocess.Popen((executable,'-I','-S','-c',_FIXTURE_CODE),stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,env=env,close_fds=True)
 
     def wait_for_exit(self):
         # Wait for this fixed short child only. No kill/terminate/signal/retry.

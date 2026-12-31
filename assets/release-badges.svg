@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="399" height="26" viewBox="0 0 399 26" role="img" aria-label="MIT, Python 3.12 or newer, v0.2 preview">
+<svg xmlns="http://www.w3.org/2000/svg" width="399" height="26" viewBox="0 0 399 26" role="img" aria-label="MIT, Python 3.12 or newer, v0.3 candidate">
 <g font-family="system-ui,Segoe UI,sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">
 <rect width="94" height="26" rx="6" fill="#173b37"/><text x="47" y="17" fill="#9de4d6">MIT LICENSE</text>
 <rect x="102" width="124" height="26" rx="6" fill="#1b3452"/><text x="164" y="17" fill="#b8d9ff">PYTHON 3.12+</text>
-<rect x="234" width="165" height="26" rx="6" fill="#29354b"/><text x="316.5" y="17" fill="#d4dfef">v0.2 LOCAL PREVIEW</text>
+<rect x="234" width="165" height="26" rx="6" fill="#29354b"/><text x="316.5" y="17" fill="#d4dfef">v0.3 CANDIDATE</text>
 </g></svg>

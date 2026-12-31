@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0rc1 — unpublished direct-child profiler candidate
+
+- Added explicit Linux `profile-job` command and a read-only JSON/HTML timeline for one user-selected trusted local executable.
+- Bounded sampling, natural direct-child exit and child exit-code propagation; no PID attachment, implicit shell, auto-retry, or signals. A sample window that ends early remains incomplete.
+- Added installable wheel metadata and console script; runtime remains standard-library only.
+- Extended local regression checks and retained the v0.2 fixture API/behavior.
+
 ## v0.2 — owned fixture monitor preview
 
 - Added an explicit read-only child resource diagnostic using Linux proc-stat, exact PID/parent/start identity, CPU tick high-water and monotonic snapshot freshness.
